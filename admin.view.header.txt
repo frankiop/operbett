@@ -1,0 +1,3 @@
+Pega estas dos líneas como LAS PRIMERAS del archivo admin.view.php (sin nada antes, ni espacios, ni BOM):
+<?php declare(strict_types=1);
+require_once __DIR__ . '/panel_guard.php';

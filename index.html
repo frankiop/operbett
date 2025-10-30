@@ -1,0 +1,324 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clientes Registrados</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <h1>Clientes Registrados</h1>
+        <button class="icon-btn notif-bell" aria-label="Notificaciones" title="Notificaciones" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="badge" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <nav class="sidebar" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li>
+            <a href="#" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="16" y2="17"/>
+              </svg>
+              <span class="label">Registros</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link is-active">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span class="label">Clientes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span class="label">Historial</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+              </svg>
+              <span class="label">Resumen</span>
+            </a>
+          </li>
+        </ul>
+        <div class="nav-spacer"></div>
+        <a href="#" class="nav-link nav-logout">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span class="label">Cerrar sesión</span>
+        </a>
+      </nav>
+
+      <main class="container">
+      <section class="tabs" aria-label="Pestañas">
+        <button class="tab is-active" data-tab="registros">Registros</button>
+        <button class="tab" data-tab="anadir">Añadir</button>
+        <button class="tab" data-tab="resumen">Resumen</button>
+      </section>
+
+      <section id="tab-registros" class="tab-panel is-active">
+      <section class="filters" aria-label="Filtros de clientes">
+        <div class="filter-row">
+          <label class="filter-item">
+            <span>Buscar</span>
+            <input id="f-buscar" type="search" placeholder="Nombre o empresa" />
+          </label>
+          <label class="filter-item" style="display:none">
+            <span>Fuente</span>
+            <select id="f-fuente">
+              <option value="">Todas</option>
+            </select>
+          </label>
+          <label class="filter-item">
+            <span>Clasificación</span>
+            <select id="f-clasif">
+              <option value="">Todas</option>
+            </select>
+          </label>
+          <label class="filter-item" style="display:none">
+            <span>Sector/Rubro</span>
+            <select id="f-sector">
+              <option value="">Todos</option>
+            </select>
+          </label>
+          <label class="filter-item">
+            <span>Etapa de venta</span>
+            <select id="f-etapa">
+              <option value="">Todas</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="cards-wrap" aria-label="Listado de clientes">
+        <header class="list-controls">
+          <div id="resumen" class="list-summary" aria-live="polite">Cargando clientes...</div>
+          <div class="list-controls__actions">
+            <label class="list-control">
+              <span>Ordenar por</span>
+              <select id="sort-key">
+                <option value="fechaIngreso">Fecha de ingreso</option>
+                <option value="nombre">Nombre</option>
+                <option value="clasificacion">Clasificación</option>
+                <option value="etapa">Etapa</option>
+                <option value="agente">Agente</option>
+              </select>
+            </label>
+            <button type="button" id="sort-dir" class="btn icon-only" aria-label="Cambiar dirección de orden" title="Cambiar dirección de orden" data-dir="desc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <label class="list-control">
+              <span>Por página</span>
+              <select id="per-page">
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+          </div>
+        </header>
+        <div id="lista-clientes" class="cards-grid" role="list">
+          <!-- Contenido generado por JS -->
+        </div>
+        <nav id="pagination" class="pagination" aria-label="Paginación"></nav>
+      </section>
+      </section>
+
+      <section id="tab-anadir" class="tab-panel" style="display:none">
+        <form class="add-form" aria-label="Añadir cliente" onsubmit="return false">
+          <div class="form-grid">
+            <label>
+              <span>Medio de contacto</span>
+              <div class="mc-select">
+                <span id="mc-icon" class="mc-icon" aria-hidden="true"></span>
+                <select id="mc-select">
+                  <option value="">Seleccionar…</option>
+                  <option value="llamada">Llamada telefónica</option>
+                  <option value="mail">Mailing</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="visita">Visita presencial</option>
+                  <option value="recomendado">Recomendado</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="tiktok">Tiktok</option>
+                  <option value="camara">Cámara de comercio</option>
+                </select>
+              </div>
+            </label>
+            <label id="mc-field" hidden>
+              <span id="mc-field-label">Detalle</span>
+              <input id="mc-input" type="text" placeholder="" />
+            </label>
+            
+
+            <!-- Nombre del cliente o empresa -->
+            <label class="col-span-2">
+              <span>Nombre del cliente o empresa</span>
+              <input id="add-nombre" type="text" placeholder="Ej: Acme S.A." />
+            </label>
+
+            <!-- Fuente del lead -->
+            <label>
+              <span>Fuente del lead</span>
+              <select id="add-fuente">
+                <option value="">Seleccionar</option>
+                <option value="Referencia">Referencia</option>
+                <option value="Inbound">Inbound</option>
+                <option value="Evento">Evento</option>
+                <option value="Outbound">Outbound</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </label>
+            
+            <label>
+              <span>Fecha de ingreso</span>
+              <input id="add-fecha" type="date" />
+            </label>
+
+            <!-- Agente responsable -->
+
+            <!-- Fecha de ingreso -->
+            
+            <!-- Productos -->
+            <label class="col-span-2">
+              <span>Productos</span>
+            </label>
+            <div class="product-row col-span-2">
+              <label>
+                <span>Sector / Rubro</span>
+                <select id="add-sector">
+                  <option value="">Seleccionar</option>
+                  <option value="Software">Software</option>
+                  <option value="Telecomunicaciones">Telecomunicaciones</option>
+                </select>
+              </label>
+              <label id="pf-subcat" hidden>
+                <span>Subcategoría</span>
+                <select id="add-subcategoria">
+                  <option value="">Seleccionar</option>
+                  <option value="CONTPAQI">CONTPAQI</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="TSL PLUS">TSL PLUS</option>
+                  <option value="Respaldos">Respaldos</option>
+                </select>
+              </label>
+              <label id="pf-producto" hidden>
+                <span>Producto</span>
+                <select id="add-producto">
+                  <option value="">Seleccionar</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Guardar</button>
+            <button class="btn" type="reset">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="tab-resumen" class="tab-panel" style="display:none">
+        <section class="filters" aria-label="Filtros de resumen">
+          <div class="filter-row">
+            <label class="filter-item">
+              <span>Rango</span>
+              <select id="r-days">
+                <option value="7">7 días</option>
+                <option value="30" selected>30 días</option>
+                <option value="90">90 días</option>
+              </select>
+            </label>
+          </div>
+        </section>
+        <section class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:10px 0 16px;">
+          <div class="kpi" style="background:#0f1b23;border-radius:12px;padding:12px"><div style="color:#a9c6d6;font-size:13px">Leads</div><div id="k-leads" style="font:600 24px system-ui;color:#e8f4ff">0</div></div>
+          <div class="kpi" style="background:#0f1b23;border-radius:12px;padding:12px"><div style="color:#a9c6d6;font-size:13px">Prospectos</div><div id="k-pros" style="font:600 24px system-ui;color:#e8f4ff">0</div></div>
+          <div class="kpi" style="background:#0f1b23;border-radius:12px;padding:12px"><div style="color:#a9c6d6;font-size:13px">Clientes</div><div id="k-cli" style="font:600 24px system-ui;color:#e8f4ff">0</div></div>
+          <div class="kpi" style="background:#0f1b23;border-radius:12px;padding:12px"><div style="color:#a9c6d6;font-size:13px">Perdidos</div><div id="k-loss" style="font:600 24px system-ui;color:#e8f4ff">0</div></div>
+        </section>
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <h3 style="color:#a9c6d6;margin:0 0 6px 6px;font-weight:500">Leads por día</h3>
+            <div class="chart-card"><canvas id="r-chart1" width="600" height="260"></canvas></div>
+          </div>
+          <div>
+            <h3 style="color:#a9c6d6;margin:0 0 6px 6px;font-weight:500">Fuentes</h3>
+            <div class="chart-card"><canvas id="r-chart2" width="600" height="260"></canvas></div>
+          </div>
+        </div>
+
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px; margin-top:16px;">
+          <div>
+            <h3 style="color:#a9c6d6;margin:0 0 6px 6px;font-weight:500">Etapas</h3>
+            <div class="chart-card"><canvas id="r-chart3" width="600" height="260"></canvas></div>
+          </div>
+          <div>
+            <h3 style="color:#a9c6d6;margin:0 0 6px 6px;font-weight:500">Por agente</h3>
+            <div class="chart-card"><canvas id="r-chart4" width="600" height="260"></canvas></div>
+          </div>
+        </div>
+
+        <section class="table-wrap" aria-label="Tabla top fuentes" style="margin-top:16px">
+          <table id="r-top-sources">
+            <thead><tr><th>Fuente</th><th>Leads</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px; margin-top:16px;">
+          <section class="table-wrap" aria-label="Tabla por etapa">
+            <table id="r-by-stage">
+              <thead><tr><th>Etapa</th><th>Leads</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+          <section class="table-wrap" aria-label="Tabla por agente">
+            <table id="r-by-agent">
+              <thead><tr><th>Agente</th><th>Leads</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+      </main>
+    </div>
+
+    <script src="medio-contacto.js"></script>
+    <script src="productos.js"></script>
+    <script src="app.js"></script>
+    <script src="historial-actions.js"></script>
+    <script src="recordatorio.js"></script>
+  </body>
+  </html>
+
+            <label>
+              <span>Agente responsable</span>
+              <input id="add-agente-display" type="text" value="" placeholder="Detectando usuario..." disabled>
+            </label>
