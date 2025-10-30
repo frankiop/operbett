@@ -24,19 +24,12 @@ foreach($opt as $q => $cfg){
 $agentName = trim((string)($currentUser['name'] ?? ''));
 $agentEmail = trim((string)($currentUser['email'] ?? ''));
 if (!$isAdmin) {
-  $clauses = ['created_by = ?'];
+  $filters[] ='created_by = ?';
   $params[] = $currentUserId;
-  if ($agentName !== '') {
-    $clauses[] = 'LOWER(agent) = LOWER(?)';
-    $params[] = $agentName;
-  }
-  if ($agentEmail !== '' && ($agentName === '' || strcasecmp($agentEmail, $agentName) !== 0)) {
-    $clauses[] = 'LOWER(agent) = LOWER(?)';
-    $params[] = $agentEmail;
-  }
-  $filters[] = '(' . implode(' OR ', $clauses) . ')';
+  
 }
-$where = 'WHERE ' . implode(' AND ', $filters);
+$where = $filters ? 'WHERE ' . implode(' AND ', $filters) : '';
+
 
 $res = [
   'ok' => true,

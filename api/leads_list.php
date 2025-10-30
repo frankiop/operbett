@@ -15,24 +15,15 @@ $agentFilter = trim((string)($_GET['agent'] ?? ''));
 if ($isAdmin && $agentFilter !== '') { $filters[] = 'agent = ?'; $params[] = $agentFilter; }
 if (!empty($_GET['stage'])) { $filters[] = 'stage = ?'; $params[] = $_GET['stage']; }
 if (!empty($_GET['classification'])) { $filters[] = 'classification = ?'; $params[] = $_GET['classification']; }
-
+$currentUserId = $_SESSION['user']['id'];
 if (!$isAdmin) {
-  $agentName = trim((string)($currentUser['name'] ?? ''));
-  $agentEmail = trim((string)($currentUser['email'] ?? ''));
-  $clauses = ['created_by = ?'];
+  $filters[] ='created_by = ?';
   $params[] = $currentUserId;
-  if ($agentName !== '') {
-    $clauses[] = 'LOWER(agent) = LOWER(?)';
-    $params[] = $agentName;
-  }
-  if ($agentEmail !== '' && ($agentName === '' || strcasecmp($agentEmail, $agentName) !== 0)) {
-    $clauses[] = 'LOWER(agent) = LOWER(?)';
-    $params[] = $agentEmail;
-  }
-  $filters[] = '(' . implode(' OR ', $clauses) . ')';
+  
 }
+$where = $filters ? 'WHERE ' . implode(' AND ', $filters) : '';
 
-$where = $filters ? ('WHERE '.implode(' AND ', $filters)) : '';
+
 
 try{
   $sql = "SELECT id, company, phone, whatsapp, email, lead_source, agent, classification, industry, stage, date_in, created_at FROM leads $where ORDER BY date_in $order, id $order LIMIT $limit OFFSET $offset";

@@ -21,20 +21,12 @@ if($type !== ''){ $filters[] = 'a.activity_type = ?'; $params[] = $type; }
 $agentName = trim((string)($currentUser['name'] ?? ''));
 $agentEmail = trim((string)($currentUser['email'] ?? ''));
 if (!$isAdmin) {
-  $clauses = ['l.created_by = ?'];
+  $filters[] ='created_by = ?';
   $params[] = $currentUserId;
-  if ($agentName !== '') {
-    $clauses[] = 'LOWER(l.agent) = LOWER(?)';
-    $params[] = $agentName;
-  }
-  if ($agentEmail !== '' && ($agentName === '' || strcasecmp($agentEmail, $agentName) !== 0)) {
-    $clauses[] = 'LOWER(l.agent) = LOWER(?)';
-    $params[] = $agentEmail;
-  }
-  $filters[] = '(' . implode(' OR ', $clauses) . ')';
+  
 }
+$where = $filters ? 'WHERE ' . implode(' AND ', $filters) : '';
 
-  $statusSelect = $hasStatus ? 'a.status' : "'en_proceso' AS status";
 
   $sql = 'SELECT a.id, a.activity_type, a.notes, a.activity_date, a.lead_id, a.user_id, '.$statusSelect.', l.company AS lead_company
           FROM activities a
