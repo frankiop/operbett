@@ -27,7 +27,7 @@ if (isset($_SESSION['user'])) {
         </div>
         <div class="topbar-actions">
           <a href="index.php">Acceso agentes</a>
-          <a href="admin_register.php">Crear cuenta admin</a>
+          
         </div>
       </header>
       <main class="auth-main">
@@ -48,7 +48,7 @@ if (isset($_SESSION['user'])) {
             </div>
             <div class="actions">
               <span></span>
-              <a class="link" href="admin_register.php">Crear un administrador</a>
+              
             </div>
             <button class="btn" type="submit">Entrar al panel</button>
           </form>

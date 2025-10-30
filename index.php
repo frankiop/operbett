@@ -29,7 +29,7 @@ if (isset($_SESSION['user'])) {
         </div>
         <div class="topbar-actions">
           <a href="admin_login.php">Acceso administradores</a>
-          <a href="register.php">Crear cuenta agente</a>
+          
         </div>
       </header>
       <main class="auth-main">
@@ -48,10 +48,7 @@ if (isset($_SESSION['user'])) {
               <label>Clave de acceso</label>
               <input type="password" name="password" placeholder="********" required>
             </div>
-            <div class="actions">
-              <label class="remember"><input type="checkbox" name="remember"> Recordarme</label>
-              <a class="link" href="register.php">&iquest;Olvidaste tu clave?</a>
-            </div>
+            
             <button class="btn" type="submit">Entrar al CRM</button>
           </form>
           <p class="muted">&iquest;Eres administrador? <a class="link" href="admin_login.php">Ir al panel administrativo</a></p>
